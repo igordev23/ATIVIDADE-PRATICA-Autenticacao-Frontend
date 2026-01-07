@@ -1,70 +1,147 @@
-# Getting Started with Create React App
+# Frontend de Autenticação com Refresh Token
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Este projeto é o frontend de um sistema de autenticação desenvolvido como parte da **Atividade do Recesso** da disciplina de **Programação Web**. O objetivo é implementar uma interface de login e gerenciamento de sessão utilizando **Access Token** e **Refresh Token**, integrando com a API backend fornecida.
 
-## Available Scripts
+## Objetivo da Atividade
 
-In the project directory, you can run:
+Criar um frontend funcional que:
+- Realize login utilizando o backend fornecido.
+- Implemente a estratégia de **Refresh Token** para renovação automática de sessões.
+- Redirecione o usuário para o **Dashboard** após o login.
+- Verifique a validade do token no **Dashboard** e, caso expirado, renove-o automaticamente ou redirecione para a tela de login.
+- Implemente o **Logout** no **Dashboard**, invalidando a sessão.
 
-### `npm start`
+## Funcionalidades
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. **Login**:
+   - Tela de login estilizada com design moderno e minimalista.
+   - Armazenamento de **Access Token** e **Refresh Token** no `localStorage`.
+   - Redirecionamento para o **Dashboard** após login bem-sucedido.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+2. **Dashboard**:
+   - Verificação automática do **Access Token** ao acessar o dashboard.
+   - Renovação automática do **Access Token** utilizando o **Refresh Token**.
+   - Redirecionamento para a tela de login caso os tokens sejam inválidos ou expirados.
+   - Botão de **Logout** para encerrar a sessão.
 
-### `npm test`
+3. **Logout**:
+   - Invalida o **Access Token** e o **Refresh Token** no backend.
+   - Remove os tokens do `localStorage`.
+   - Redireciona o usuário para a tela de login.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tecnologias Utilizadas
 
-### `npm run build`
+- **React**: Biblioteca para construção da interface do usuário.
+- **React Router**: Gerenciamento de rotas no frontend.
+- **Axios**: Cliente HTTP para comunicação com a API backend.
+- **CSS**: Estilização da interface com design moderno e responsivo.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Estrutura do Projeto
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```plaintext
+src/
+├── components/
+│   ├── Login.tsx          # Tela de login
+│   ├── Dashboard.tsx      # Tela do dashboard
+│   ├── Logout.tsx         # Componente de logout (opcional, comentado)
+├── AppRoutes.tsx          # Configuração das rotas do frontend
+├── api.ts                 # Configuração do cliente Axios para comunicação com a API
+├── index.tsx              # Ponto de entrada do React
+└── styles/
+    ├── Login.css          # Estilização da tela de login
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Fluxo de Autenticação
 
-### `npm run eject`
+1. **Login**:
+   - O usuário insere suas credenciais (email e senha) na tela de login.
+   - O frontend envia uma requisição para o endpoint `/auth/login` do backend.
+   - O backend retorna um **Access Token** (curta duração) e um **Refresh Token** (longa duração).
+   - Os tokens são armazenados no `localStorage`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+2. **Acesso ao Dashboard**:
+   - Ao acessar o dashboard, o frontend verifica a validade do **Access Token**.
+   - Caso o token esteja expirado, o frontend utiliza o **Refresh Token** para obter um novo **Access Token**.
+   - Se o **Refresh Token** também for inválido ou expirado, o usuário é redirecionado para a tela de login.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. **Logout**:
+   - O usuário pode encerrar a sessão clicando no botão de logout no dashboard.
+   - O frontend envia uma requisição para o endpoint `/auth/logout` do backend, invalidando os tokens.
+   - Os tokens são removidos do `localStorage` e o usuário é redirecionado para a tela de login.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Configuração do Ambiente
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Pré-requisitos
 
-## Learn More
+- **Node.js** (v14 ou superior)
+- **NPM** ou **Yarn**
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Instalação
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Clone o repositório:
+   ```bash
+   git clone https://github.com/seu-usuario/seu-repositorio.git
+   cd frontend
+   ```
 
-### Code Splitting
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+3. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm start
+   ```
 
-### Analyzing the Bundle Size
+4. Acesse o frontend em:
+   ```
+   http://localhost:3000
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Integração com o Backend
 
-### Making a Progressive Web App
+Este frontend foi desenvolvido para integrar com a API backend descrita no projeto **Autenticação Profissional com Fastify + JWT + Redis (Docker)**. Certifique-se de que o backend está rodando antes de iniciar o frontend.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Endpoints Utilizados
 
-### Advanced Configuration
+1. **POST /auth/login**:
+   - Realiza o login e retorna os tokens.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+2. **POST /auth/refresh**:
+   - Renova o **Access Token** utilizando o **Refresh Token**.
 
-### Deployment
+3. **POST /auth/logout**:
+   - Invalida a sessão do usuário.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+4. **GET /auth/protected**:
+   - Verifica a validade do **Access Token**.
 
-### `npm run build` fails to minify
+## Estilização
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+A tela de login foi estilizada com um design moderno e minimalista, utilizando CSS puro. O layout é responsivo e adaptado para diferentes tamanhos de tela.
+
+## Testando o Projeto
+
+1. **Login**:
+   - Acesse a tela de login e insira as credenciais fornecidas pelo backend.
+   - Verifique se o redirecionamento para o dashboard ocorre corretamente.
+
+2. **Renovação de Token**:
+   - Deixe o **Access Token** expirar e verifique se o frontend renova automaticamente o token utilizando o **Refresh Token**.
+
+3. **Logout**:
+   - Clique no botão de logout no dashboard e verifique se o usuário é redirecionado para a tela de login.
+
+## Autor
+
+**Jeferson do Nascimento Soares**  
+Atividade do Recesso - Programação Web  
+18 de Dezembro de 2025
+
+---
+
+## Observações
+
+Este projeto foi desenvolvido como parte de uma atividade prática para consolidar os conceitos de autenticação e gerenciamento de sessões no frontend. Para mais informações, consulte a documentação do backend.
+
